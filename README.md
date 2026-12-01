@@ -2,7 +2,7 @@
 
 汎用的な Claude Code の skill を、配布可能なプラグインとしてまとめたリポジトリです。
 
-このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを4つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
+このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを5つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
 
 ## プラグイン
 
@@ -33,6 +33,10 @@
 
 この skill は、Jane Street の [socratic-tutor](https://github.com/janestreet/agent_skills)（MIT License、Copyright (c) 2026 Jane Street Group, LLC）を日本語に訳し、日本語のトリガー語とコマンドを加えたものです。Jane Street の公式版ではありません。原典の著作権表示と許諾表示は [`plugins/socratic-tutor-ja/LICENSE`](plugins/socratic-tutor-ja/LICENSE) に原文のまま収録しています。上流の方針により、この翻訳を上流に提案することはしません。
 
+### digital-agency-html
+
+- digital-agency-html: [デジタル庁デザインシステム](https://design.digital.go.jp/)に準拠した HTML を作ります。デザイントークン（色、タイポグラフィ、余白、角丸）、コンポーネントのパターン、アクセシビリティの指針（JIS X 8341-3 / WCAG 2.2 AA）に従うよう指示する、数行だけの skill です。
+
 ## ja-refine が利用する外部 skill
 
 `ja-refine` は以下の skill に依存しています。**どれも、このリポジトリにはコピーしていません。** マーケットプレイスのマニフェストには、各上流の取得元と、固定するコミットだけを書いています。インストール時に、Claude Code が上流から取得します。
@@ -58,6 +62,7 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /plugin install eli13@common-skill
 /plugin install ja-refine@common-skill
 /plugin install socratic-tutor-ja@common-skill
+/plugin install digital-agency-html@common-skill
 ```
 
 2行目以降は、使いたいプラグインの行だけを実行します。
@@ -71,6 +76,7 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /eli13:eli13 [トピック]
 /ja-refine:ja-refine [doc|blog] [ファイルまたは依頼内容]
 /socratic-tutor-ja:socratic-tutor-ja [学びたいトピック]
+/digital-agency-html:digital-agency-html [作りたい HTML の内容]
 ```
 
 ### 以前の common-skill プラグインから移行する
@@ -130,7 +136,7 @@ skill-check と eli13 は、以前は `common-skill` という1つのプラグ�
 ```
 common-skill/
 ├── .claude-plugin/
-│   └── marketplace.json   # マーケットプレイスの定義（自前4つ + 外部4つ）
+│   └── marketplace.json   # マーケットプレイスの定義（自前5つ + 外部4つ）
 └── plugins/
     ├── skill-check/       # skill-check プラグイン
     │   ├── .claude-plugin/
@@ -153,11 +159,17 @@ common-skill/
     │   └── skills/
     │       └── ja-refine/
     │           └── SKILL.md
-    └── socratic-tutor-ja/ # socratic-tutor-ja プラグイン（Jane Street の socratic-tutor の日本語訳）
-        ├── LICENSE        # 原典の MIT License と翻訳部分の著作権表示
+    ├── socratic-tutor-ja/ # socratic-tutor-ja プラグイン（Jane Street の socratic-tutor の日本語訳）
+    │   ├── LICENSE        # 原典の MIT License と翻訳部分の著作権表示
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── socratic-tutor-ja/
+    │           └── SKILL.md
+    └── digital-agency-html/  # digital-agency-html プラグイン
         ├── .claude-plugin/
         │   └── plugin.json
         └── skills/
-            └── socratic-tutor-ja/
+            └── digital-agency-html/
                 └── SKILL.md
 ```

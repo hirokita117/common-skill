@@ -77,6 +77,24 @@
       ]
     },
     {
+      "name": "digital-agency-html",
+      "source": "./plugins/digital-agency-html",
+      "description": "Creates HTML that complies with the Digital Agency of Japan Design System (デジタル庁デザインシステム).",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "html",
+        "design-system",
+        "digital-agency",
+        "japanese"
+      ]
+    },
+    {
       "name": "yomiyasu",
       "source": {
         "source": "github",
