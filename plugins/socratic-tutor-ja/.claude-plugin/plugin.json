@@ -1,0 +1,12 @@
+{
+  "name": "socratic-tutor-ja",
+  "description": "Japanese translation of Jane Street's socratic-tutor skill (MIT): structured Socratic tutoring with a diagnostic, a 0-5 skill map, spaced review, and a final assessment.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hirokita117"
+  },
+  "homepage": "https://github.com/hirokita117/common-skill",
+  "repository": "https://github.com/hirokita117/common-skill",
+  "license": "MIT",
+  "keywords": ["tutor", "socratic", "learning", "japanese"]
+}

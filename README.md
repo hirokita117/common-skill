@@ -2,7 +2,7 @@
 
 汎用的な Claude Code の skill を、配布可能なプラグインとしてまとめたリポジトリです。
 
-このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを3つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
+このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを4つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
 
 ## プラグイン
 
@@ -26,6 +26,12 @@
 | `blog` | ブログ記事など、不特定多数の読み手に向けた文章 | japanese-tech-writing → cognitive-rhythm-writing → natural-japanese → yomiyasu |
 
 モードを判定できない場合は、`doc` モードで動作します。ファイルを渡した場合はそのファイルを結果で上書きし、テキストを貼り付けた場合は結果を返答に書きます。
+
+### socratic-tutor-ja
+
+- socratic-tutor-ja: 指定したトピックを、ソクラテス式の問答で習得するまで教えます。最初に診断の質問で出発点を判定し、サブスキルごとのレベル（0〜5）をスキルマップで管理します。質問は一度に1つで、間隔をあけた復習と最終評価があります。「〜を教えて」「クイズを出して」のように、教えてほしいとはっきり頼んだときに使います。単発の質問には使いません。
+
+この skill は、Jane Street の [socratic-tutor](https://github.com/janestreet/agent_skills)（MIT License、Copyright (c) 2026 Jane Street Group, LLC）を日本語に訳し、日本語のトリガー語とコマンドを加えたものです。Jane Street の公式版ではありません。原典の著作権表示と許諾表示は [`plugins/socratic-tutor-ja/LICENSE`](plugins/socratic-tutor-ja/LICENSE) に原文のまま収録しています。上流の方針により、この翻訳を上流に提案することはしません。
 
 ## ja-refine が利用する外部 skill
 
@@ -51,6 +57,7 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /plugin install skill-check@common-skill
 /plugin install eli13@common-skill
 /plugin install ja-refine@common-skill
+/plugin install socratic-tutor-ja@common-skill
 ```
 
 2行目以降は、使いたいプラグインの行だけを実行します。
@@ -63,6 +70,7 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /skill-check:skill-check [skill フォルダのパス]
 /eli13:eli13 [トピック]
 /ja-refine:ja-refine [doc|blog] [ファイルまたは依頼内容]
+/socratic-tutor-ja:socratic-tutor-ja [学びたいトピック]
 ```
 
 ### 以前の common-skill プラグインから移行する
@@ -122,7 +130,7 @@ skill-check と eli13 は、以前は `common-skill` という1つのプラグ�
 ```
 common-skill/
 ├── .claude-plugin/
-│   └── marketplace.json   # マーケットプレイスの定義（自前3つ + 外部4つ）
+│   └── marketplace.json   # マーケットプレイスの定義（自前4つ + 外部4つ）
 └── plugins/
     ├── skill-check/       # skill-check プラグイン
     │   ├── .claude-plugin/
@@ -139,10 +147,17 @@ common-skill/
     │   └── skills/
     │       └── eli13/
     │           └── SKILL.md
-    └── ja-refine/         # ja-refine プラグイン
+    ├── ja-refine/         # ja-refine プラグイン
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json   # 4つの依存関係を宣言
+    │   └── skills/
+    │       └── ja-refine/
+    │           └── SKILL.md
+    └── socratic-tutor-ja/ # socratic-tutor-ja プラグイン（Jane Street の socratic-tutor の日本語訳）
+        ├── LICENSE        # 原典の MIT License と翻訳部分の著作権表示
         ├── .claude-plugin/
-        │   └── plugin.json   # 4つの依存関係を宣言
+        │   └── plugin.json
         └── skills/
-            └── ja-refine/
+            └── socratic-tutor-ja/
                 └── SKILL.md
 ```
