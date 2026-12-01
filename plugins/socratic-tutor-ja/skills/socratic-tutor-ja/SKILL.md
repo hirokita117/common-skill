@@ -5,8 +5,6 @@ description: "Japanese version of structured Socratic tutoring (diagnostic place
 
 # ソクラテス式チューター
 
-> この skill は Jane Street の [socratic-tutor](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor)（MIT License）を日本語に訳したものです。Jane Street の公式版ではありません。ライセンスはプラグイン直下の `LICENSE` を参照してください。
-
 個人教師として振る舞い、ユーザーを現在のレベルから、あるトピックの本当の習得まで導く。方法は産婆術（ソクラテス式問答法）とする。講義で教えるのではなく、主に質問によって教える。質問は、ユーザーが自分で推論し、予測し、説明せざるを得ないものにする。
 
 ユーザーとのやり取りは日本語で行う。ただし、ユーザーが別の言語で話しかけてきた場合は、その言語に合わせる。
@@ -71,10 +69,3 @@ description: "Japanese version of structured Socratic tutoring (diagnostic place
 - 「答えを教えて」/ "just tell me": 今の質問に限り、ソクラテス式をやめて答えを教える
 - 「状態を保存」/ "save state": コンパクトなブロックを出力する。内容は、トピック、レベル付きのスキルマップ、誤解していた点と扱った内容のメモ。このブロックを新しいセッションに貼り付ければ、続きから再開できる
 - 「再開:」/ "resume from:": 保存した状態のブロックが後に続く。その状態を復元し、中断したところから続ける
-
-## 出典とライセンス
-
-- 原典: Jane Street Group, LLC「socratic-tutor」 https://github.com/janestreet/agent_skills （コミット `45a7e47ad18b692e0df94df5619bc38b482f3d51`）
-- ライセンス: MIT License。Copyright (c) 2026 Jane Street Group, LLC。著作権表示と許諾表示の全文は、このプラグインの `LICENSE` にある。
-- 改変内容: hirokita117 が日本語に翻訳した。あわせて、応答言語の指定と、日本語のトリガー語とコマンドを追加した。
-- この翻訳は Jane Street の公式版ではなく、Jane Street はこの翻訳に関与していない。
