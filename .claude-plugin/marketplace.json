@@ -95,6 +95,23 @@
       ]
     },
     {
+      "name": "pr-review-catchup",
+      "source": "./plugins/pr-review-catchup",
+      "description": "Catches up on PRs awaiting your review in one repository: changes since your last review, suggested comments, and whether to approve.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "review",
+        "pull-request",
+        "github"
+      ]
+    },
+    {
       "name": "yomiyasu",
       "source": {
         "source": "github",

@@ -2,7 +2,7 @@
 
 汎用的な Claude Code の skill を、配布可能なプラグインとしてまとめたリポジトリです。
 
-このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを5つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
+このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを6つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
 
 ## プラグイン
 
@@ -37,6 +37,10 @@
 
 - digital-agency-html: [デジタル庁デザインシステム](https://design.digital.go.jp/)に準拠した HTML を作ります。デザイントークン（色、タイポグラフィ、余白、角丸）、コンポーネントのパターン、アクセシビリティの指針（JIS X 8341-3 / WCAG 2.2 AA）に従うよう指示する、数行だけの skill です。
 
+### pr-review-catchup
+
+- pr-review-catchup: 1つのリポジトリで自分のレビューを待っている PR について、前回レビューしてからの変更、指摘するコメントの案、承認してよいかをまとめます。対象は今いるリポジトリ（または引数で渡した `owner/repo`）だけです。材料の収集は読み取り専用のスクリプト（`scripts/collect.sh`）で行います。承認やコメントの投稿は、利用者がはっきり頼んだときにだけ行います。[GitHub CLI](https://cli.github.com/)（`gh`）にログインしている必要があります。
+
 ## ja-refine が利用する外部 skill
 
 `ja-refine` は以下の skill に依存しています。**どれも、このリポジトリにはコピーしていません。** マーケットプレイスのマニフェストには、各上流の取得元と、固定するコミットだけを書いています。インストール時に、Claude Code が上流から取得します。
@@ -63,6 +67,7 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /plugin install ja-refine@common-skill
 /plugin install socratic-tutor-ja@common-skill
 /plugin install digital-agency-html@common-skill
+/plugin install pr-review-catchup@common-skill
 ```
 
 2行目以降は、使いたいプラグインの行だけを実行します。
@@ -77,6 +82,7 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /ja-refine:ja-refine [doc|blog] [ファイルまたは依頼内容]
 /socratic-tutor-ja:socratic-tutor-ja [学びたいトピック]
 /digital-agency-html:digital-agency-html [作りたい HTML の内容]
+/pr-review-catchup:pr-review-catchup [owner/repo]
 ```
 
 ### 以前の common-skill プラグインから移行する
@@ -136,7 +142,7 @@ skill-check と eli13 は、以前は `common-skill` という1つのプラグ�
 ```
 common-skill/
 ├── .claude-plugin/
-│   └── marketplace.json   # マーケットプレイスの定義（自前5つ + 外部4つ）
+│   └── marketplace.json   # マーケットプレイスの定義（自前6つ + 外部4つ）
 └── plugins/
     ├── skill-check/       # skill-check プラグイン
     │   ├── .claude-plugin/
@@ -166,10 +172,18 @@ common-skill/
     │   └── skills/
     │       └── socratic-tutor-ja/
     │           └── SKILL.md
-    └── digital-agency-html/  # digital-agency-html プラグイン
+    ├── digital-agency-html/  # digital-agency-html プラグイン
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── digital-agency-html/
+    │           └── SKILL.md
+    └── pr-review-catchup/    # pr-review-catchup プラグイン
         ├── .claude-plugin/
         │   └── plugin.json
         └── skills/
-            └── digital-agency-html/
-                └── SKILL.md
+            └── pr-review-catchup/
+                ├── SKILL.md
+                └── scripts/
+                    └── collect.sh   # PR ごとの材料を集める（読み取り専用）
 ```
