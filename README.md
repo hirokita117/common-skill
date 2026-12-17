@@ -45,7 +45,7 @@
 
 未知の分野を学び始めるときの、「何が分からないか分からず、AI や専門家に適切な質問ができない」という問題に対処するプラグインです。全体を進行する skill が1つと、個別の skill が5つ入っています。他のプラグイン、特定の検索 API、追加のスクリプトは必要ありません。既定の出力言語は日本語です。
 
-- learning-discovery: 依頼の内容から必要な skill を選んで順に呼び出し、結果を1つの「学習スターターキット」にまとめます。分野を一から学び始めるときは、この skill を使います。
+- learning-discovery: 依頼の内容から必要な skill を選んで順に呼び出し、その結果をもとに答えます。出力の形を指定すると（学習計画の表、用語集、ファイルへの保存など）、それに従います。指定がなければ、ファイルなどは作らず、会話の中で質問に答えます。分野を一から学び始めるときは、この skill を使います。
 
 次の5つは、learning-discovery から呼び出されるほか、単体でも使えます。表は、learning-discovery が呼び出す順に並べています。
 
@@ -58,8 +58,6 @@
 | prompt-translator | やりたいことは分かるが、AI への具体的な指示にできない | そのまま使えるプロンプト、追加した用語の説明 |
 
 5つすべてを毎回使うわけではありません。「〜を学びたい」とだけ依頼した場合は、domain-mapper、vocabulary-discovery、question-discovery を使います。関連する経験を伝えると knowledge-gap-analyzer が、AI にやらせたいことを伝えると prompt-translator が加わります。knowledge-gap-analyzer は、途中で短い診断質問をして回答を待つことがあります。
-
-`socratic-tutor-ja` は、AI が利用者に質問しながら習得まで教える skill です。継続的な指導が必要な場合は、そちらを使ってください。
 
 ## ja-refine が利用する外部 skill
 
@@ -217,7 +215,7 @@ common-skill/
         ├── .claude-plugin/
         │   └── plugin.json
         └── skills/
-            ├── learning-discovery/       # 下の5つを順に呼び出し、結果をまとめる
+            ├── learning-discovery/       # 下の5つから必要なものを順に呼び出す
             │   └── SKILL.md
             ├── domain-mapper/
             │   └── SKILL.md
