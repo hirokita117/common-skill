@@ -1,0 +1,12 @@
+{
+  "name": "question-discovery",
+  "description": "Generate prioritized questions that a learner can ask an AI or expert, including overlooked topics.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hirokita117"
+  },
+  "homepage": "https://github.com/hirokita117/common-skill",
+  "repository": "https://github.com/hirokita117/common-skill",
+  "license": "MIT",
+  "keywords": ["learning", "questions", "unknown-unknowns", "japanese"]
+}

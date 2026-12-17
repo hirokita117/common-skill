@@ -1,0 +1,12 @@
+{
+  "name": "prompt-translator",
+  "description": "Translate a layperson's goal into a precise domain-aware prompt while explaining the new vocabulary.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hirokita117"
+  },
+  "homepage": "https://github.com/hirokita117/common-skill",
+  "repository": "https://github.com/hirokita117/common-skill",
+  "license": "MIT",
+  "keywords": ["learning", "prompt", "terminology", "japanese"]
+}

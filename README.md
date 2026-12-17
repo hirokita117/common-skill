@@ -2,7 +2,7 @@
 
 汎用的な Claude Code の skill を、配布可能なプラグインとしてまとめたリポジトリです。
 
-このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを6つ収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
+このリポジトリは Claude Code のマーケットプレイスです。自前のプラグインを11個収録し、外部のプラグインを4つ参照しています。プラグインは skill ごとに分かれているので、必要なものだけをインストールできます。
 
 ## プラグイン
 
@@ -41,6 +41,22 @@
 
 - pr-review-catchup: 1つのリポジトリで自分のレビューを待っている PR について、前回レビューしてからの変更、指摘するコメントの案、承認してよいかをまとめます。対象は今いるリポジトリ（または引数で渡した `owner/repo`）だけです。材料の収集は読み取り専用のスクリプト（`scripts/collect.sh`）で行います。承認やコメントの投稿は、利用者がはっきり頼んだときにだけ行います。[GitHub CLI](https://cli.github.com/)（`gh`）にログインしている必要があります。
 
+### 学習系プラグイン
+
+未知の分野を学ぶ際、知識の不足で AI や専門家に適切な質問をできない問題に対処する5つの skill です。すべて個別にインストールでき、他のプラグインや特定の検索 API、追加のスクリプトを必須としません。既定の出力言語は日本語です。
+
+| プラグイン | 使う場面 | 主な成果物 |
+|---|---|---|
+| domain-mapper | その分野にどんな領域があるか、何から学ぶべきかを知りたい | 知識マップ、概念の関係、推奨学習順序 |
+| vocabulary-discovery | 専門家の語彙や検索語を知らず、曖昧な表現しかできない | 日英の専門用語、使い分け、検索語・指示例 |
+| question-discovery | 何が分からないか分からず、自分が聞くべき質問を考えられない | 優先順位・段階・質問の意義を添えた質問集 |
+| knowledge-gap-analyzer | 既存の知識や経験から学習目標までの差分を知りたい | 根拠付きの理解度診断、優先する学習項目 |
+| prompt-translator | やりたいことは分かるが、AI への具体的な指示にできない | そのまま使えるプロンプト、追加した用語の説明 |
+
+利用例: 最初に `domain-mapper` で分野の地図を作り、`vocabulary-discovery` で語彙を獲得し、`question-discovery` で質問を見つけます。すでに関連する経験がある場合は `knowledge-gap-analyzer` から始めても構いません。実践時に `prompt-translator` で具体的な指示に変換します。この順序は必須ではなく、各 skill は単体で完結します。別の skill を自動起動しません。
+
+`question-discovery` は利用者が AI や専門家に対して聞く質問を作り、`knowledge-gap-analyzer` は必要に応じて短い診断をします。一方、既存の `socratic-tutor-ja` は AI が利用者に質問して習得まで教える skill です。継続的な指導が必要な場合に使い分けてください。
+
 ## ja-refine が利用する外部 skill
 
 `ja-refine` は以下の skill に依存しています。**どれも、このリポジトリにはコピーしていません。** マーケットプレイスのマニフェストには、各上流の取得元と、固定するコミットだけを書いています。インストール時に、Claude Code が上流から取得します。
@@ -68,6 +84,11 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /plugin install socratic-tutor-ja@common-skill
 /plugin install digital-agency-html@common-skill
 /plugin install pr-review-catchup@common-skill
+/plugin install domain-mapper@common-skill
+/plugin install vocabulary-discovery@common-skill
+/plugin install question-discovery@common-skill
+/plugin install knowledge-gap-analyzer@common-skill
+/plugin install prompt-translator@common-skill
 ```
 
 2行目以降は、使いたいプラグインの行だけを実行します。
@@ -83,6 +104,11 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /socratic-tutor-ja:socratic-tutor-ja [学びたいトピック]
 /digital-agency-html:digital-agency-html [作りたい HTML の内容]
 /pr-review-catchup:pr-review-catchup [owner/repo]
+/domain-mapper:domain-mapper [トピック・学ぶ目的]
+/vocabulary-discovery:vocabulary-discovery [分野・知りたい概念・曖昧な表現]
+/question-discovery:question-discovery [トピック・学ぶ目的]
+/knowledge-gap-analyzer:knowledge-gap-analyzer [学習目標・現在の知識や経験]
+/prompt-translator:prompt-translator [やりたいこと・対象AI・制約]
 ```
 
 ### 以前の common-skill プラグインから移行する
@@ -142,7 +168,7 @@ skill-check と eli13 は、以前は `common-skill` という1つのプラグ�
 ```
 common-skill/
 ├── .claude-plugin/
-│   └── marketplace.json   # マーケットプレイスの定義（自前6つ + 外部4つ）
+│   └── marketplace.json   # マーケットプレイスの定義（自前11個 + 外部4つ）
 └── plugins/
     ├── skill-check/       # skill-check プラグイン
     │   ├── .claude-plugin/
@@ -178,12 +204,42 @@ common-skill/
     │   └── skills/
     │       └── digital-agency-html/
     │           └── SKILL.md
-    └── pr-review-catchup/    # pr-review-catchup プラグイン
+    ├── pr-review-catchup/    # pr-review-catchup プラグイン
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── pr-review-catchup/
+    │           ├── SKILL.md
+    │           └── scripts/
+    │               └── collect.sh   # PR ごとの材料を集める（読み取り専用）
+    ├── domain-mapper/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── domain-mapper/
+    │           └── SKILL.md
+    ├── vocabulary-discovery/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── vocabulary-discovery/
+    │           └── SKILL.md
+    ├── question-discovery/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── question-discovery/
+    │           └── SKILL.md
+    ├── knowledge-gap-analyzer/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json
+    │   └── skills/
+    │       └── knowledge-gap-analyzer/
+    │           └── SKILL.md
+    └── prompt-translator/
         ├── .claude-plugin/
         │   └── plugin.json
         └── skills/
-            └── pr-review-catchup/
-                ├── SKILL.md
-                └── scripts/
-                    └── collect.sh   # PR ごとの材料を集める（読み取り専用）
+            └── prompt-translator/
+                └── SKILL.md
 ```

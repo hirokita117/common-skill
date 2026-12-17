@@ -112,6 +112,96 @@
       ]
     },
     {
+      "name": "domain-mapper",
+      "source": "./plugins/domain-mapper",
+      "description": "Map an unfamiliar domain into a structured overview, concept relationships, and a learning order.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "learning",
+        "domain",
+        "concept-map",
+        "japanese"
+      ]
+    },
+    {
+      "name": "vocabulary-discovery",
+      "source": "./plugins/vocabulary-discovery",
+      "description": "Discover authentic professional and academic vocabulary, distinctions, and useful search terms.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "learning",
+        "vocabulary",
+        "terminology",
+        "japanese"
+      ]
+    },
+    {
+      "name": "question-discovery",
+      "source": "./plugins/question-discovery",
+      "description": "Generate prioritized questions that a learner can ask an AI or expert, including overlooked topics.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "learning",
+        "questions",
+        "unknown-unknowns",
+        "japanese"
+      ]
+    },
+    {
+      "name": "knowledge-gap-analyzer",
+      "source": "./plugins/knowledge-gap-analyzer",
+      "description": "Diagnose gaps between a learner's demonstrated knowledge and a specific learning goal.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "learning",
+        "knowledge-gap",
+        "diagnostic",
+        "japanese"
+      ]
+    },
+    {
+      "name": "prompt-translator",
+      "source": "./plugins/prompt-translator",
+      "description": "Translate a layperson's goal into a precise domain-aware prompt while explaining the new vocabulary.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "learning",
+        "prompt",
+        "terminology",
+        "japanese"
+      ]
+    },
+    {
       "name": "yomiyasu",
       "source": {
         "source": "github",
