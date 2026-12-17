@@ -47,7 +47,7 @@
 
 - learning-discovery: 依頼の内容から必要な skill を選んで順に呼び出し、その結果をもとに答えます。出力の形を指定すると（学習計画の表、用語集、ファイルへの保存など）、それに従います。指定がなければ、ファイルなどは作らず、会話の中で質問に答えます。分野を一から学び始めるときは、この skill を使います。
 
-次の5つは、learning-discovery から呼び出されるほか、単体でも使えます。表は、learning-discovery が呼び出す順に並べています。
+次の5つは、learning-discovery から呼び出されるほか、依頼の内容に応じて Claude が単体で使うこともあります。`/` メニューには表示されず、`/learning-discovery:domain-mapper` のように名前を入力して呼び出すこともできません（`user-invocable: false`）。表は、learning-discovery が呼び出す順に並べています。
 
 | skill | 使う場面 | 主な成果物 |
 |---|---|---|
@@ -103,11 +103,6 @@ natural-japanese は lint スクリプトを [`uv`](https://docs.astral.sh/uv/) 
 /digital-agency-html:digital-agency-html [作りたい HTML の内容]
 /pr-review-catchup:pr-review-catchup [owner/repo]
 /learning-discovery:learning-discovery [学びたい分野・目的・関連する経験]
-/learning-discovery:domain-mapper [トピック・学ぶ目的]
-/learning-discovery:vocabulary-discovery [分野・知りたい概念・曖昧な表現]
-/learning-discovery:question-discovery [トピック・学ぶ目的]
-/learning-discovery:knowledge-gap-analyzer [学習目標・現在の知識や経験]
-/learning-discovery:prompt-translator [やりたいこと・対象AI・制約]
 ```
 
 ### 以前の common-skill プラグインから移行する

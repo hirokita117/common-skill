@@ -2,6 +2,7 @@
 name: prompt-translator
 description: "Convert a vague natural-language request into a usable domain-aware AI prompt, explaining the domain terms introduced. Use when the user wants to phrase an idea using professional terminology, express a goal as an expert would, or turn a vague request into precise instructions for AI. Not for executing the translated task, generating questions for learning, or rewriting prose in general."
 argument-hint: "[やりたいこと・対象AI・制約]"
+user-invocable: false
 ---
 
 # Prompt translator

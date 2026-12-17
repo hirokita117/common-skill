@@ -2,6 +2,7 @@
 name: domain-mapper
 description: "Create a map of the concepts, subfields, relationships, and learning order of an unfamiliar domain. Use when the user wants a big-picture knowledge map, asks what areas exist in a field, or asks where to start learning. Not for a glossary alone, a personal knowledge assessment, or a single-concept explanation."
 argument-hint: "[トピック・学ぶ目的]"
+user-invocable: false
 ---
 
 # Domain mapper

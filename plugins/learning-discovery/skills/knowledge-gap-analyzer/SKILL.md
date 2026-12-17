@@ -2,6 +2,7 @@
 name: knowledge-gap-analyzer
 description: "Analyze knowledge gaps between a learner's current understanding and a specific learning goal using evidence or short diagnostic questions. Use when the user wants to identify gaps in their own knowledge, assess their understanding, or find what to study given their existing experience. Not for a general domain overview or a full tutoring or quiz session."
 argument-hint: "[学習目標・現在の知識や経験]"
+user-invocable: false
 ---
 
 # Knowledge gap analyzer

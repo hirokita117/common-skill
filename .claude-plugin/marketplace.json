@@ -115,7 +115,7 @@
       "name": "learning-discovery",
       "source": "./plugins/learning-discovery",
       "description": "Start learning an unfamiliar field: an orchestrator skill plus five skills for domain maps, knowledge gaps, vocabulary, questions to ask, and AI prompts.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "hirokita117"
       },
