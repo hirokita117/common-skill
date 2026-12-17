@@ -2,6 +2,7 @@
 name: vocabulary-discovery
 description: "Build a glossary of professional and academic terminology for a domain or everyday description, including Japanese and English terms, distinctions, and usage. Use when the user wants expert vocabulary, asks what practitioners call something, or cannot think of search keywords for a concept. Not for rewriting an entire prompt or explaining just one already-known term."
 argument-hint: "[分野・知りたい概念・曖昧な表現]"
+user-invocable: false
 ---
 
 # Vocabulary discovery

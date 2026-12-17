@@ -2,6 +2,7 @@
 name: question-discovery
 description: "Generate concrete, prioritized questions the user could ask an AI or domain expert to uncover unknown unknowns. Use when the user does not know what to ask, wants examples of good questions, or asks what an expert would ask about a new topic. Not for quizzing the user, assessing their mastery, or answering an existing question."
 argument-hint: "[トピック・学ぶ目的]"
+user-invocable: false
 ---
 
 # Question discovery
