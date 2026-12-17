@@ -112,6 +112,28 @@
       ]
     },
     {
+      "name": "learning-discovery",
+      "source": "./plugins/learning-discovery",
+      "description": "Start learning an unfamiliar field: an orchestrator skill plus five skills for domain maps, knowledge gaps, vocabulary, questions to ask, and AI prompts.",
+      "version": "0.1.0",
+      "author": {
+        "name": "hirokita117"
+      },
+      "homepage": "https://github.com/hirokita117/common-skill",
+      "repository": "https://github.com/hirokita117/common-skill",
+      "license": "MIT",
+      "keywords": [
+        "learning",
+        "orchestration",
+        "domain",
+        "vocabulary",
+        "questions",
+        "knowledge-gap",
+        "prompt",
+        "japanese"
+      ]
+    },
+    {
       "name": "yomiyasu",
       "source": {
         "source": "github",
